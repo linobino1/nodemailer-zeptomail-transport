@@ -1,5 +1,5 @@
 import * as packageJson from '../package.json';
-import type { Transport } from 'nodemailer';
+import type { NodemailerError, Transport } from 'nodemailer';
 import type MailMessage from 'nodemailer/lib/mailer/mail-message';
 import type { Envelope } from 'nodemailer/lib/mime-node';
 import { Zeptomail } from './models/Zeptomail';
@@ -21,7 +21,8 @@ export type SentMessageInfo = {
    envelope: Envelope;
    messageId: string;
    message: any;
-   response?: ZeptomailResponse[];
+   response?: string;
+   zeptomailResponse?: ZeptomailResponse[];
 };
 
 export const hostnames: Record<Options["region"], string> = {
@@ -39,7 +40,7 @@ export class ZeptomailTransport implements Transport {
     */
    constructor(private options: Options) {}
 
-   public send(mail: MailMessage, callback: (err: Error | null, info?: SentMessageInfo) => void): void {
+   public send(mail: MailMessage, callback: (err: NodemailerError | null, info?: SentMessageInfo) => void): void {
       setImmediate(() => {
          mail.normalize((error, data) => {
             if (error) return callback(error);   
@@ -57,7 +58,8 @@ export class ZeptomailTransport implements Transport {
                   envelope: mail.message.getEnvelope(),
                   messageId: mail.message.messageId(),
                   message: zeptomailData.message,
-                  response: zeptomailResponse.data
+                  response: JSON.stringify(zeptomailResponse.data),
+                  zeptomailResponse: zeptomailResponse.data
                });
             }).catch(e => callback(e));
          });

@@ -2,9 +2,9 @@ nodemailer-zeptomail-transport
 ============================
 
 # Intro
-A custom transport plugin that allows to send email using Nodemailer via [Zeptomail](https://www.zoho.com/zeptomail/email-api.html)  from [ZOHO](https://www.zoho.com/)
+A custom transport plugin that allows to send email using Nodemailer v10+ via [Zeptomail](https://www.zoho.com/zeptomail/email-api.html) from [ZOHO](https://www.zoho.com/)
 # Purpose
-I was looking for nodemailer transport for Zeptomail but couldn't find one. So I decided to create one. This is a tiny plugin for the new Zeptomail API and Nodemailer v4+. Really tiny and optimized plugin written in Typescript
+This project is a fork of [infinitizon/nodemailer-zeptomail-transport](https://github.com/infinitizon/nodemailer-zeptomail-transport). It requires Nodemailer v10 or newer as a peer dependency and does not support earlier Nodemailer versions. Nodemailer is not bundled with this package; install it separately.
 # Support the project
 Please support me by clicking the star button -- It helps the engine go on
 # Documentation
@@ -12,8 +12,9 @@ Common fields in [Nodemailer](https://nodemailer.com/message/#commmon-fields) ar
 ## Quick start
 Start by installing via [npm](https://www.npmjs.com/)
 ``` bash
-$ npm i nodemailer-zeptomail-transport
+$ npm i nodemailer nodemailer-zeptomail-transport
 ```
+Nodemailer 10 requires Node.js 20 or newer.
 Be sure to get your API Key. Click [here](https://www.zoho.com/zeptomail/help/smtp-home.html#alink2) to see how
 ## Examples
 __Send a simple mail__
