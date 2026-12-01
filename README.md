@@ -1,76 +1,73 @@
-@linobino1/nodemailer-zeptomail-transport
-=========================================
+# @linobino1/nodemailer-zeptomail-transport
 
-# Intro
-A custom transport plugin that allows to send email using Nodemailer v10+ via [Zeptomail](https://www.zoho.com/zeptomail/email-api.html) from [ZOHO](https://www.zoho.com/)
-# Purpose
-This project is a fork of [infinitizon/nodemailer-zeptomail-transport](https://github.com/infinitizon/nodemailer-zeptomail-transport). It requires Nodemailer v10 or newer as a peer dependency and does not support earlier Nodemailer versions. Nodemailer is not bundled with this package; install it separately.
-# Support the project
-Please support me by clicking the star button -- It helps the engine go on
-# Documentation
-Common fields in [Nodemailer](https://nodemailer.com/message/#commmon-fields) are supported...even replyTo
-## Quick start
-Start by installing via [npm](https://www.npmjs.com/)
-``` bash
-$ npm i nodemailer @linobino1/nodemailer-zeptomail-transport
+A Nodemailer transport for sending email through
+[Zeptomail](https://www.zoho.com/zeptomail/email-api.html) by
+[Zoho](https://www.zoho.com/).
+
+This is a fork of
+[infinitizon/nodemailer-zeptomail-transport](https://github.com/infinitizon/nodemailer-zeptomail-transport).
+Compared to the parent package, this fork is ESM-only and requires Node.js 22.18
+or newer and Nodemailer 10 or newer. Nodemailer is a peer dependency and must be
+installed separately.
+
+## Usage
+
+Install the package and Nodemailer:
+
+```bash
+npm install nodemailer @linobino1/nodemailer-zeptomail-transport
 ```
-This package requires Node.js 22.18 or newer.
-Be sure to get your API Key. Click [here](https://www.zoho.com/zeptomail/help/smtp-home.html#alink2) to see how
-## Examples
-__Send a simple mail__
+
+Get an API key from
+[Zeptomail](https://www.zoho.com/zeptomail/help/smtp-home.html#alink2). Set
+`region` to `'eu'` for EU accounts; otherwise, it can be omitted.
+
+Send a message:
+
 ```js
-    import nodemailer from 'nodemailer';
-    import { ZeptomailTransport } from '@linobino1/nodemailer-zeptomail-transport';
+import nodemailer from "nodemailer";
+import { ZeptomailTransport } from "@linobino1/nodemailer-zeptomail-transport";
 
-   const zeptomail = new ZeptomailTransport({
-      apiKey: 'test-2453644432757-key'
-      region: 'eu', // for EU customers only
-   })
-   let transport = nodemailer.createTransport(zeptomail);
+const transport = nodemailer.createTransport(
+  new ZeptomailTransport({
+    apiKey: "your-api-key",
+    region: "eu",
+  }),
+);
 
-   transport.sendMail({
-      from: 'sender@example.com',
-      to: 'recipient@receiver.com',
-      replyTo: 'reply-to@example.com',
-      subject: 'Zeptomail Transport',
-      text: 'Some text to send'
-      client_reference: "some optional unique id"
-   }).then((info) => {
-      console.log('SUCCESS');
-   }).catch((error) => {
-      console.log('Something is wrong');
-   });
+await transport.sendMail({
+  from: "sender@example.com",
+  to: "recipient@example.com",
+  subject: "A message from Zeptomail",
+  text: "Hello!",
+  client_reference: "optional unique id",
+});
 ```
-__Send mail with attachments__
+
+To include an attachment, add an `attachments` array to the message:
+
 ```js
-    import nodemailer from 'nodemailer';
-    import { ZeptomailTransport } from '@linobino1/nodemailer-zeptomail-transport';
-
-   const zeptomail = new ZeptomailTransport({
-      apiKey: 'test-2453644432757-key'
-      region: 'eu', // for EU customers only
-   })
-   const transport = nodemailer.createTransport(zeptomail);
-
-   transport.sendMail({
-      from: 'sender@example.com',
-      to: 'recipient@receiver.com',
-      replyTo: 'reply-to@example.com',
-      subject: 'Zeptomail Transport',
-      html: '<!DOCTYPE html><html><body><img src="cid:attachment" alt="attachment"></body></html>',
-      attachments: [{
-         content: '/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAA...', // base64 content
-         cid: 'attachment',
-         contentType: 'image/jpeg',
-         filename: 'attachment.jpg',
-         encoding: 'base64'
-      }]
-   }).then((info) => {
-      console.log('SUCCESS');
-   }).catch((error) => {
-      console.log('Something is wrong');
-   });
+await transport.sendMail({
+  from: "sender@example.com",
+  to: "recipient@example.com",
+  subject: "A message with an attachment",
+  html: '<p>See the <img src="cid:attachment" alt="attachment">.</p>',
+  attachments: [
+    {
+      content: "base64-encoded-content",
+      cid: "attachment",
+      contentType: "image/jpeg",
+      filename: "attachment.jpg",
+      encoding: "base64",
+    },
+  ],
+});
 ```
-Thanks to [leo](https://github.com/linobino1) for the PR to enable Region support
+
+## Limitations
+
+Only common Nodemailer options are supported. Other options, such as `replyTo`, are not yet implemented.
+
 ## License
+
 [MIT](./LICENSE)
