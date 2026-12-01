@@ -14,7 +14,7 @@ Start by installing via [npm](https://www.npmjs.com/)
 ``` bash
 $ npm i nodemailer @linobino1/nodemailer-zeptomail-transport
 ```
-Nodemailer 10 requires Node.js 20 or newer.
+This package requires Node.js 22.18 or newer.
 Be sure to get your API Key. Click [here](https://www.zoho.com/zeptomail/help/smtp-home.html#alink2) to see how
 ## Examples
 __Send a simple mail__
