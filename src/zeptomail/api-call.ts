@@ -1,9 +1,9 @@
-import { request, RequestOptions } from "https";
-import { ClientRequest, IncomingMessage } from "http";
+import https, { type RequestOptions } from "node:https";
+import type { ClientRequest, IncomingMessage } from "node:http";
 
 const send = (options: RequestOptions, params?: any): Promise<any> => {
   return new Promise((resolve, reject) => {
-    let req: ClientRequest = request(options, (res: IncomingMessage) => {
+    let req: ClientRequest = https.request(options, (res: IncomingMessage) => {
       let chunks: Array<any> = [];
 
       res.on("data", (chunk) => chunks.push(chunk));
@@ -34,3 +34,5 @@ export const post = (options: RequestOptions, data: Object): Promise<any> => {
   };
   return send(options, json);
 };
+
+export const apiCall = { post };

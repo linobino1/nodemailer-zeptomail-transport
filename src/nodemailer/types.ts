@@ -1,5 +1,5 @@
 import type { Envelope } from 'nodemailer/lib/mime-node';
-import type { ZeptomailResponse } from '../zeptomail/types';
+import type { ZeptomailResponse } from '../zeptomail/types.js';
 
 export type Options = {
   apiKey: string;

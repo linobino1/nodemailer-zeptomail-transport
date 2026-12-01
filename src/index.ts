@@ -1,3 +1,3 @@
-export type { Options, SentMessageInfo } from './nodemailer/types';
-export type { ZeptomailResponse } from './zeptomail/types';
-export { ZeptomailTransport } from './nodemailer/transport';
+export type { Options, SentMessageInfo } from './nodemailer/types.js';
+export type { ZeptomailResponse } from './zeptomail/types.js';
+export { ZeptomailTransport } from './nodemailer/transport.js';

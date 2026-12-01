@@ -1,9 +1,9 @@
-import * as packageJson from '../../package.json';
+import packageJson from '../../package.json' with { type: 'json' };
 import type { NodemailerError, Transport } from 'nodemailer';
 import type MailMessage from 'nodemailer/lib/mailer/mail-message';
-import type { Options, SentMessageInfo } from './types';
-import { buildZeptomailPayload } from '../zeptomail/payload';
-import { post } from '../zeptomail/api-call';
+import type { Options, SentMessageInfo } from './types.js';
+import { buildZeptomailPayload } from '../zeptomail/payload.js';
+import { apiCall } from '../zeptomail/api-call.js';
 
 const hostnames: Record<NonNullable<Options["region"]>, string> = {
   default: "zeptomail.zoho.com",
@@ -12,7 +12,7 @@ const hostnames: Record<NonNullable<Options["region"]>, string> = {
 
 export class ZeptomailTransport implements Transport {
   public name: string = packageJson.name;
-  public version: string = packageJson.name;
+  public version: string = packageJson.version;
 
   /**
    * @param options.apiKey {string} - The API key to use
@@ -31,7 +31,7 @@ export class ZeptomailTransport implements Transport {
           return callback(error as NodemailerError);
         }
 
-        post({
+        apiCall.post({
           protocol: 'https:',
           hostname: hostnames[this.options.region ?? "default"],
           path: '/v1.1/email',

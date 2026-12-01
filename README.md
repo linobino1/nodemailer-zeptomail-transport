@@ -19,9 +19,8 @@ Be sure to get your API Key. Click [here](https://www.zoho.com/zeptomail/help/sm
 ## Examples
 __Send a simple mail__
 ```js
-   'use strict';
-   const nodemailer = require('nodemailer');
-   const { ZeptomailTransport } = require('@linobino1/nodemailer-zeptomail-transport');
+    import nodemailer from 'nodemailer';
+    import { ZeptomailTransport } from '@linobino1/nodemailer-zeptomail-transport';
 
    const zeptomail = new ZeptomailTransport({
       apiKey: 'test-2453644432757-key'
@@ -44,9 +43,8 @@ __Send a simple mail__
 ```
 __Send mail with attachments__
 ```js
-   'use strict';
-   const nodemailer = require('nodemailer');
-   const { ZeptomailTransport } = require('@linobino1/nodemailer-zeptomail-transport');
+    import nodemailer from 'nodemailer';
+    import { ZeptomailTransport } from '@linobino1/nodemailer-zeptomail-transport';
 
    const zeptomail = new ZeptomailTransport({
       apiKey: 'test-2453644432757-key'

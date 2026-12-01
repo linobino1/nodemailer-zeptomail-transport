@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import nodemailer from 'nodemailer';
 import { test } from 'node:test';
-import apiCall from '../dist/src/zeptomail/api-call.js';
+import { apiCall } from '../dist/src/zeptomail/api-call.js';
 import { ZeptomailTransport } from '../dist/src/nodemailer/transport.js';
 
 const endpoints: Array<{ region: 'default' | 'eu' | undefined; hostname: string }> = [

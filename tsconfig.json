@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "es2018",
+    "target": "es2022",
     "lib": ["esnext"],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "module": "node16",
+    "module": "nodenext",
     "types": ["node"],
     "resolveJsonModule": true,
     "declaration": true,
