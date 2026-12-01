@@ -24,9 +24,8 @@
     "url": "https://github.com/linobino1/nodemailer-zeptomail-transport.git"
   },
   "scripts": {
-    "_build-ts": "tsc",
-    "_clean": "rm -rf ./dist",
-    "build": "npm run _clean && npm run _build-ts"
+    "build": "tsc",
+    "clean": "rm -rf ./dist"
   },
   "peerDependencies": {
     "nodemailer": ">=10"
