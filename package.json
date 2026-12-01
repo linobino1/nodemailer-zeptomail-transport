@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=20"
   },
-  "author": "Abimbola Hassan <infitizon@gmail.com>",
+  "author": "Leo Hilsheimer <leo.hilsheimer@gmail.com>",
   "license": "MIT",
   "main": "./dist/src/ZeptomailTransport.js",
   "types": "./dist/src/ZeptomailTransport.d.ts",
