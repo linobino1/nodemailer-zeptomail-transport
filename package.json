@@ -26,8 +26,7 @@
   "scripts": {
     "_build-ts": "tsc",
     "_clean": "rm -rf ./dist",
-    "build": "npm run _clean && npm run _build-ts",
-    "test": "jest --notify --forceExit --coverage --verbose --config ./jest.conf.json"
+    "build": "npm run _clean && npm run _build-ts"
   },
   "peerDependencies": {
     "nodemailer": ">=10"
