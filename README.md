@@ -1,5 +1,5 @@
-nodemailer-zeptomail-transport
-============================
+@linobino1/nodemailer-zeptomail-transport
+=========================================
 
 # Intro
 A custom transport plugin that allows to send email using Nodemailer v10+ via [Zeptomail](https://www.zoho.com/zeptomail/email-api.html) from [ZOHO](https://www.zoho.com/)
@@ -12,7 +12,7 @@ Common fields in [Nodemailer](https://nodemailer.com/message/#commmon-fields) ar
 ## Quick start
 Start by installing via [npm](https://www.npmjs.com/)
 ``` bash
-$ npm i nodemailer nodemailer-zeptomail-transport
+$ npm i nodemailer @linobino1/nodemailer-zeptomail-transport
 ```
 Nodemailer 10 requires Node.js 20 or newer.
 Be sure to get your API Key. Click [here](https://www.zoho.com/zeptomail/help/smtp-home.html#alink2) to see how
@@ -21,7 +21,7 @@ __Send a simple mail__
 ```js
    'use strict';
    const nodemailer = require('nodemailer');
-   const { ZeptomailTransport } = require('nodemailer-zeptomail-transport');
+   const { ZeptomailTransport } = require('@linobino1/nodemailer-zeptomail-transport');
 
    const zeptomail = new ZeptomailTransport({
       apiKey: 'test-2453644432757-key'
@@ -46,7 +46,7 @@ __Send mail with attachments__
 ```js
    'use strict';
    const nodemailer = require('nodemailer');
-   const { ZeptomailTransport } = require('nodemailer-zeptomail-transport');
+   const { ZeptomailTransport } = require('@linobino1/nodemailer-zeptomail-transport');
 
    const zeptomail = new ZeptomailTransport({
       apiKey: 'test-2453644432757-key'
