@@ -17,39 +17,41 @@ type SendMailOptions = NodemailerSendMailOptions & {
   client_reference?: string;
 }
 
-const getFromAddress = (data: SendMailOptions): Partial<Address> => {
-  if (data.from) {
-    return {
-      address: (data.from as Address).address || '',
-      name: (data.from as Address).name || ''
-    };
+const getFromAddress = (data: SendMailOptions): { address: string; name?: string } => {
+  if (!data.from) {
+    throw new Error('A sender address is required.');
   }
-  return {};
+
+  const from = data.from as Address;
+  if (!from.address) {
+    throw new Error('The sender must have an email address.');
+  }
+
+  return {
+    address: from.address,
+    ...(from.name ? { name: from.name } : {})
+  };
 };
 
-// const appendReplyTo = (data: SendMailOptions): To[] => {
-//   const accumulator: To[] = [];
-//   if (data['replyTo']) return [];
-//   const to = (data['replyTo'] as Address);
-//   accumulator.push({
-//     address: to.address,
-//     name: to.name
-//   });
-//   return accumulator;
-// };
+const mapAddress = (address: Address): { email_address: To }[] => {
+  if (address.group) {
+    return address.group.flatMap(mapAddress);
+  }
+  if (!address.address) {
+    throw new Error('Each recipient must have an email address.');
+  }
+
+  return [{
+    email_address: {
+      address: address.address,
+      ...(address.name ? { name: address.name } : {})
+    }
+  }];
+};
 
 const appendAddresses = (data: SendMailOptions, type: To['type']): { email_address: To }[] => {
-  const accumulator: { email_address: To }[] = [];
-  if (!type || !data[type!]) return [];
-  (data[type] as Address[]).forEach(to => {
-    accumulator.push({
-      'email_address': {
-        address: to.address,
-        name: to.name
-      }
-    });
-  });
-  return accumulator;
+  if (!type || !data[type]) return [];
+  return (data[type] as Address[]).flatMap(mapAddress);
 };
 
 const appendAttachments = (data: SendMailOptions): Attachments[] => {
@@ -57,9 +59,17 @@ const appendAttachments = (data: SendMailOptions): Attachments[] => {
 
   return data.attachments.reduce((accumulator, attachment) => {
     if (!attachment.contentType?.startsWith('image/')) {
+      const name = attachment.filename || attachment.cid;
+      if (!name) {
+        throw new Error('Each attachment must have a filename or content ID.');
+      }
+      if (!attachment.contentType) {
+        throw new Error(`Attachment "${name}" must have a content type.`);
+      }
+
       accumulator.push({
-        name: attachment!.filename || attachment!.cid || '',
-        mime_type: attachment.contentType || '',
+        name,
+        mime_type: attachment.contentType,
         content: attachment.content as string
       });
     }
@@ -67,22 +77,6 @@ const appendAttachments = (data: SendMailOptions): Attachments[] => {
     return accumulator;
   }, [] as Attachments[]);
 };
-
-// const appendImages = (data: SendMailOptions): Attachments[] => {
-//   if (!Array.isArray(data.attachments)) return [];
-
-//   return data.attachments.reduce((accumulator, attachment) => {
-//     if (attachment.contentType?.startsWith('image/')) {
-//       accumulator.push({
-//         name: attachment.cid || '',
-//         mime_type: attachment.contentType,
-//         content: attachment.content as string
-//       });
-//     }
-
-//     return accumulator;
-//   }, [] as Attachments[]);
-// };
 
 export const buildZeptomailPayload = (data: SendMailOptions) => {
   return {

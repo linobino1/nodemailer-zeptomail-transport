@@ -24,8 +24,14 @@ export class ZeptomailTransport implements Transport {
     setImmediate(() => {
       mail.normalize((error, data) => {
         if (error) return callback(error);
-        const zeptomailData = buildZeptomailPayload(data!);
-             post({
+        let zeptomailData: ReturnType<typeof buildZeptomailPayload>;
+        try {
+          zeptomailData = buildZeptomailPayload(data!);
+        } catch (error) {
+          return callback(error as NodemailerError);
+        }
+
+        post({
           protocol: 'https:',
           hostname: hostnames[this.options.region ?? "default"],
           path: '/v1.1/email',

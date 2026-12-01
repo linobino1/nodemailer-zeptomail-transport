@@ -11,7 +11,7 @@ const send = (options: RequestOptions, params?: any): Promise<any> => {
       res.on("end", () => {
         let response: any = JSON.parse(Buffer.concat(chunks).toString());
 
-        if ([200, 201].includes(res.statusCode)) resolve(response);
+        if (res.statusCode === 200 || res.statusCode === 201) resolve(response);
         else reject(response);
       });
       res.on("error", (error) => reject(error));
