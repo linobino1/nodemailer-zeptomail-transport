@@ -16,6 +16,10 @@ test('builds a Zeptomail message from Nodemailer fields', () => {
     ],
     cc: [{ address: 'cc@example.com' }],
     bcc: [{ address: 'bcc@example.com' }],
+    replyTo: [
+      { address: 'reply@example.com', name: 'Reply' },
+      { address: 'another-reply@example.com' }
+    ],
     subject: 'Hello',
     text: 'Plain text',
     html: '<p>Hello</p>',
@@ -32,6 +36,10 @@ test('builds a Zeptomail message from Nodemailer fields', () => {
       ],
       cc: [{ email_address: { address: 'cc@example.com' } }],
       bcc: [{ email_address: { address: 'bcc@example.com' } }],
+      reply_to: [
+        { address: 'reply@example.com', name: 'Reply' },
+        { address: 'another-reply@example.com' }
+      ],
       subject: 'Hello',
       textbody: 'Plain text',
       htmlbody: '<p>Hello</p>',

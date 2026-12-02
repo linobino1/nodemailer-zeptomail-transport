@@ -54,6 +54,11 @@ const appendAddresses = (data: SendMailOptions, type: To['type']): { email_addre
   return (data[type] as Address[]).flatMap(mapAddress);
 };
 
+const appendReplyTo = (data: SendMailOptions): { address: string; name?: string }[] => {
+  if (!data.replyTo) return [];
+  return (data.replyTo as Address[]).flatMap(mapAddress).map(({ email_address }) => email_address);
+};
+
 const appendAttachments = (data: SendMailOptions): Attachments[] => {
   if (!Array.isArray(data.attachments)) return [];
 
@@ -85,7 +90,7 @@ export const buildZeptomailPayload = (data: SendMailOptions) => {
       to: appendAddresses(data, 'to'),
       cc: appendAddresses(data, 'cc'),
       bcc: appendAddresses(data, 'bcc'),
-      // reply_to: appendReplyTo(data),
+      reply_to: appendReplyTo(data),
       subject: data.subject,
       textbody: data.text,
       htmlbody: data.html,

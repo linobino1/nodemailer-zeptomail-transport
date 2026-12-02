@@ -38,6 +38,7 @@ const transport = nodemailer.createTransport(
 await transport.sendMail({
   from: "sender@example.com",
   to: "recipient@example.com",
+  replyTo: "replies@example.com",
   subject: "A message from Zeptomail",
   text: "Hello!",
   client_reference: "optional unique id",
@@ -66,7 +67,7 @@ await transport.sendMail({
 
 ## Limitations
 
-Only common Nodemailer options are supported. Other options, such as `replyTo`, are not yet implemented.
+Only common Nodemailer options are supported; other options may not be implemented.
 
 ## License
 
