@@ -67,7 +67,10 @@ await transport.sendMail({
 
 ## Limitations
 
-Only common Nodemailer options are supported; other options may not be implemented.
+The transport maps `from`, `to`, `cc`, `bcc`, `replyTo`, `subject`, `text`,
+`html`, `client_reference`, and attachments to the ZeptoMail API. Other
+Nodemailer options, including `headers`, `priority`, `inReplyTo`, `references`,
+and `icalEvent`, are not forwarded. Image attachments are currently omitted.
 
 ## License
 
