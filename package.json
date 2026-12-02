@@ -28,7 +28,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/linobino1/nodemailer-zeptomail-transport.git"
+    "url": "git+https://github.com/linobino1/nodemailer-zeptomail-transport.git"
   },
   "scripts": {
     "build": "tsc",
